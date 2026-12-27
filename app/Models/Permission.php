@@ -12,6 +12,7 @@ class Permission extends Model
     protected $fillable = [
         'kode_permission',
         'nama_permission',
+        'modul',
         'deskripsi'
     ];
 
