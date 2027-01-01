@@ -28,8 +28,9 @@ class PendataanObjek extends Model
         'status',
         'tanggal_pengiriman',
         'tanggal_verifikasi',
-        'catatan_verifikasi'
+        'catatan_verifikasi',
     ];
+
     protected function casts(): array
     {
         return [
@@ -39,7 +40,7 @@ class PendataanObjek extends Model
             'latitude' => 'decimal:7',
             'longitude' => 'decimal:7',
             'tanggal_pengiriman' => 'datetime',
-            'tanggal_verifikasi' => 'datetime'
+            'tanggal_verifikasi' => 'datetime',
         ];
     }
 
@@ -75,12 +76,12 @@ class PendataanObjek extends Model
 
     public function lampiran(): HasMany
     {
-        return $this->hasMany(PendataanLampiran::class);
+        return $this->hasMany(LampiranPendataanObjek::class);
     }
 
     public function riwayatStatus(): HasMany
     {
-        return $this->hasMany(RiwayatStatusPendataan::class);
+        return $this->hasMany(RiwayatStatusPendataanObjek::class);
     }
 
     public function ketetapan(): HasOne

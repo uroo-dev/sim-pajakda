@@ -14,14 +14,15 @@ class NomorDokumen extends Model
         'prefix',
         'nomor_terakhir',
         'panjang_nomor',
-        'format_nomor'
+        'format_nomor',
     ];
+
     protected function casts(): array
     {
         return [
             'tahun' => 'integer',
             'nomor_terakhir' => 'integer',
-            'panjang_nomor' => 'integer'
+            'panjang_nomor' => 'integer',
         ];
     }
 

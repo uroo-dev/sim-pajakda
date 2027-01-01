@@ -20,10 +20,8 @@ return new class extends Migration
             $table->unique(['jenis_pajak_id', 'kode_periode']);
             $table->index(['tanggal_mulai', 'tanggal_akhir']);
         });
+
     }
 
-    public function down(): void
-    {
-        Schema::dropIfExists('periode_pajaks');
-    }
+    public function down(): void {}
 };

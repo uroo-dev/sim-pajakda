@@ -2,58 +2,73 @@
 
 namespace Database\Seeders;
 
-use App\Models\Permission;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class PermissionSeeder extends Seeder
 {
     public function run(): void
     {
         $permissions = [
-            // Dashboard
-            ['dashboard.view', 'Melihat dashboard', 'dashboard'],
+            // Manajemen Sistem
+            ['user.lihat',            'Lihat pengguna'],
+            ['user.kelola',           'Tambah/ubah/nonaktifkan pengguna'],
+            ['role.lihat',            'Lihat role & permission'],
+            ['role.kelola',           'Atur role & permission'],
+            ['master.kelola',         'Kelola master (wilayah, jenis pajak, tarif, denda, jatuh tempo, target, periode)'],
+            ['audit.lihat',           'Lihat audit log'],
 
-            // Pengguna
-            ['users.view', 'Melihat pengguna', 'users'],
-            ['users.create', 'Menambah pengguna', 'users'],
-            ['users.update', 'Mengubah pengguna', 'users'],
-            ['users.delete', 'Menonaktifkan pengguna', 'users'],
+            // WP & OP
+            ['wp.lihat',              'Lihat data WP'],
+            ['wp.kelola',             'Daftar/ubah WP'],
+            ['wp.verifikasi',         'Verifikasi WP → aktifkan, terbitkan NPWPD'],
+            ['op.lihat',              'Lihat data OP'],
+            ['op.kelola',             'Daftar/ubah OP'],
+            ['op.verifikasi',         'Verifikasi OP → terbitkan NOPD'],
 
-            // Pendaftaran
-            ['pendaftaran.view', 'Melihat pendaftaran', 'pendaftaran'],
-            ['pendaftaran.create', 'Membuat pendaftaran', 'pendaftaran'],
-            ['pendaftaran.update', 'Mengubah pendaftaran', 'pendaftaran'],
-            ['pendaftaran.verify', 'Memverifikasi pendaftaran', 'pendaftaran'],
+            // SPTPD (SELF)
+            ['sptpd.lihat',           'Lihat SPTPD'],
+            ['sptpd.lapor',           'Lapor SPTPD'],
+            ['sptpd.betulkan',        'Buat SPTPD pembetulan'],
+            ['sptpd.periksa',         'Periksa SPTPD (terbitkan SKPD kurang bayar / STPD)'],
 
-            // Pendataan
-            ['pendataan.view', 'Melihat pendataan', 'pendataan'],
-            ['pendataan.create', 'Membuat pendataan', 'pendataan'],
-            ['pendataan.update', 'Mengubah pendataan', 'pendataan'],
+            // Pendataan (OFFICIAL)
+            ['pendataan.lihat',       'Lihat data pendataan'],
+            ['pendataan.kelola',      'Input/ubah data pendataan objek'],
+            ['pendataan.periksa',     'Periksa pendataan (antrean penetapan)'],
 
-            // Penetapan
-            ['penetapan.view', 'Melihat penetapan', 'penetapan'],
-            ['penetapan.create', 'Membuat penetapan', 'penetapan'],
-            ['penetapan.verify', 'Memverifikasi penetapan', 'penetapan'],
+            // Ketetapan
+            ['ketetapan.lihat',       'Lihat ketetapan'],
+            ['ketetapan.tetapkan',    'Terbitkan SKPD'],
+            ['ketetapan.koreksi',     'Koreksi/pembetulan ketetapan'],
+            ['ketetapan.batalkan',    'Batalkan ketetapan (perlu persetujuan Pimpinan)'],
+            ['stpd.terbitkan',        'Terbitkan STPD'],
 
-            // Pembayaran
-            ['pembayaran.view', 'Melihat pembayaran', 'pembayaran'],
-            ['pembayaran.create', 'Mencatat pembayaran', 'pembayaran'],
+            // Billing & Pembayaran
+            ['billing.lihat',         'Lihat billing'],
+            ['pembayaran.lihat',      'Lihat pembayaran'],
+            ['pembayaran.input',      'Input pembayaran loket'],
+            ['pembayaran.batalkan',   'Batalkan pembayaran (void berizin)'],
+            ['rekonsiliasi.kelola',   'Kelola rekonsiliasi kas harian'],
 
-            // Laporan
-            ['laporan.view', 'Melihat laporan', 'laporan'],
-            ['laporan.export', 'Mengekspor laporan', 'laporan'],
+            // Laporan & Dashboard
+            ['dashboard.lihat',       'Lihat dashboard pimpinan'],
+            ['laporan.lihat',         'Lihat laporan'],
+            ['laporan.ekspor',        'Ekspor laporan (PDF/Excel)'],
 
-            // Pengaturan
-            ['pengaturan.view', 'Melihat pengaturan', 'pengaturan'],
-            ['pengaturan.manage', 'Mengelola pengaturan', 'pengaturan'],
+            // Pengingat
+            ['pengingat.kirim',       'Kirim pengingat WA ke WP'],
         ];
 
-        foreach ($permissions as [$kode, $nama, $modul]) {
-            Permission::updateOrCreate(
+        $now = now();
+
+        foreach ($permissions as [$kode, $nama]) {
+            DB::table('permissions')->updateOrInsert(
                 ['kode_permission' => $kode],
                 [
                     'nama_permission' => $nama,
-                    'modul' => $modul,
+                    'created_at' => $now,
+                    'updated_at' => $now,
                 ]
             );
         }

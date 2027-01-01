@@ -27,8 +27,9 @@ class Stpd extends Model
         'tanggal_jatuh_tempo',
         'diterbitkan_oleh',
         'status',
-        'path_dokumen'
+        'path_dokumen',
     ];
+
     protected function casts(): array
     {
         return [
@@ -36,7 +37,7 @@ class Stpd extends Model
             'jumlah_denda' => 'decimal:2',
             'total_tagihan' => 'decimal:2',
             'tanggal_terbit' => 'date',
-            'tanggal_jatuh_tempo' => 'date'
+            'tanggal_jatuh_tempo' => 'date',
         ];
     }
 

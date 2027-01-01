@@ -18,13 +18,14 @@ class PengajuanPembatalan extends Model
         'status',
         'tanggal_pengajuan',
         'tanggal_persetujuan',
-        'catatan_persetujuan'
+        'catatan_persetujuan',
     ];
+
     protected function casts(): array
     {
         return [
             'tanggal_pengajuan' => 'datetime',
-            'tanggal_persetujuan' => 'datetime'
+            'tanggal_persetujuan' => 'datetime',
         ];
     }
 

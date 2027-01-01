@@ -3,6 +3,7 @@
 /AGENTS.md
 /CLAUDE.md
 /.claude/
+/.agents
 .env
 .env.backup
 .env.production
@@ -28,3 +29,4 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+opencode.json

@@ -19,8 +19,9 @@ class AturanPerhitunganPajak extends Model
         'tanggal_mulai',
         'tanggal_akhir',
         'status',
-        'dibuat_oleh'
+        'dibuat_oleh',
     ];
+
     protected function casts(): array
     {
         return [
@@ -28,7 +29,7 @@ class AturanPerhitunganPajak extends Model
             'versi' => 'integer',
             'tanggal_mulai' => 'date',
             'tanggal_akhir' => 'date',
-            'status' => 'boolean'
+            'status' => 'boolean',
         ];
     }
 

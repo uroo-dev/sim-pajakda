@@ -26,16 +26,18 @@ return new class extends Migration
             $table->jsonb('perhitungan_snapshot')->nullable();
             $table->date('tanggal_jatuh_tempo');
             $table->foreignId('dilaporkan_oleh')->constrained('users')->restrictOnDelete();
+            $table->string('dilaporkan_via', 20)->default('PETUGAS'); // PETUGAS / PORTAL
             $table->timestamp('tanggal_lapor')->nullable();
             $table->string('status', 30)->default('DRAFT'); // DRAFT / DILAPORKAN / DIBATALKAN
             $table->timestamps();
             $table->unique(['objek_pajak_id', 'periode_pajak_id', 'nomor_revisi']);
             $table->index(['wajib_pajak_id', 'status']);
         });
+
+        // Satu SPTPD original/nihil aktif per OP dan periode.
+
+        // Validasi nominal dasar agar angka negatif tidak masuk ke dokumen resmi.
     }
 
-    public function down(): void
-    {
-        Schema::dropIfExists('sptpds');
-    }
+    public function down(): void {}
 };

@@ -24,8 +24,9 @@ class Billing extends Model
         'tanggal_jatuh_tempo',
         'masa_berlaku',
         'status',
-        'dibuat_oleh'
+        'dibuat_oleh',
     ];
+
     protected function casts(): array
     {
         return [
@@ -34,7 +35,7 @@ class Billing extends Model
             'jumlah_total' => 'decimal:2',
             'tanggal_terbit' => 'datetime',
             'tanggal_jatuh_tempo' => 'date',
-            'masa_berlaku' => 'datetime'
+            'masa_berlaku' => 'datetime',
         ];
     }
 
@@ -81,10 +82,5 @@ class Billing extends Model
     public function pengajuanPembatalans(): HasMany
     {
         return $this->hasMany(PengajuanPembatalan::class);
-    }
-
-    public function isTerlambat(): bool
-    {
-        return $this->status === 'BELUM_BAYAR' && $this->tanggal_jatuh_tempo?->lt(today()) === true;
     }
 }

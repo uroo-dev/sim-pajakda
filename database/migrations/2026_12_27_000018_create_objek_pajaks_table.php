@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('nopd', 30)->nullable()->unique();
             $table->string('nama_objek', 200);
             $table->text('alamat_objek');
+            $table->string('no_izin', 100)->nullable();
             $table->decimal('latitude', 10, 7)->nullable();
             $table->decimal('longitude', 10, 7)->nullable();
             $table->jsonb('atribut_tambahan')->nullable();

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('status', 30)->default('BELUM_DIHUBUNGI');
             $table->timestamp('tanggal_dihubungi')->nullable();
             $table->timestamps();
-            $table->index(['objek_pajak_id', 'periode_pajak_id']);
+            $table->unique(['objek_pajak_id', 'periode_pajak_id']);
         });
     }
 

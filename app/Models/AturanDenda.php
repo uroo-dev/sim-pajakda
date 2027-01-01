@@ -18,8 +18,9 @@ class AturanDenda extends Model
         'masa_tenggang_hari',
         'tanggal_mulai',
         'tanggal_akhir',
-        'dibuat_oleh'
+        'dibuat_oleh',
     ];
+
     protected function casts(): array
     {
         return [
@@ -27,7 +28,7 @@ class AturanDenda extends Model
             'batas_maksimal_persentase' => 'decimal:4',
             'batas_maksimal_nominal' => 'decimal:2',
             'tanggal_mulai' => 'date',
-            'tanggal_akhir' => 'date'
+            'tanggal_akhir' => 'date',
         ];
     }
 

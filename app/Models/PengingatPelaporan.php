@@ -17,12 +17,13 @@ class PengingatPelaporan extends Model
         'nomor_hp',
         'pesan',
         'status',
-        'tanggal_dihubungi'
+        'tanggal_dihubungi',
     ];
+
     protected function casts(): array
     {
         return [
-            'tanggal_dihubungi' => 'datetime'
+            'tanggal_dihubungi' => 'datetime',
         ];
     }
 

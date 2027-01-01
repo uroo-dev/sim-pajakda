@@ -16,12 +16,13 @@ class LampiranObjekPajak extends Model
         'nama_file',
         'path_file',
         'mime_type',
-        'ukuran_file'
+        'ukuran_file',
     ];
+
     protected function casts(): array
     {
         return [
-            'ukuran_file' => 'integer'
+            'ukuran_file' => 'integer',
         ];
     }
 

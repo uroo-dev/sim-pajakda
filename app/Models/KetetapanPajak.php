@@ -30,9 +30,14 @@ class KetetapanPajak extends Model
         'tanggal_jatuh_tempo',
         'ketetapan_sebelumnya_id',
         'ditetapkan_oleh',
+        'nama_penandatangan',
+        'jabatan_penandatangan',
         'status',
-        'path_dokumen'
+        'dikunci_pada',
+        'path_dokumen',
+        'catatan',
     ];
+
     protected function casts(): array
     {
         return [
@@ -42,7 +47,8 @@ class KetetapanPajak extends Model
             'total_ketetapan' => 'decimal:2',
             'perhitungan_snapshot' => 'array',
             'tanggal_ketetapan' => 'date',
-            'tanggal_jatuh_tempo' => 'date'
+            'tanggal_jatuh_tempo' => 'date',
+            'dikunci_pada' => 'datetime',
         ];
     }
 

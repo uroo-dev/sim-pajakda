@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Crypt;
 
 class WajibPajak extends Model
 {
     use SoftDeletes;
+
     protected $table = 'wajib_pajaks';
 
     protected $fillable = [
@@ -30,20 +32,30 @@ class WajibPajak extends Model
         'no_hp',
         'email',
         'status',
+        'didaftarkan_via',
         'tanggal_pendaftaran',
         'tanggal_verifikasi',
         'tanggal_aktivasi',
         'alasan_penolakan',
-        'alasan_nonaktif'
+        'alasan_nonaktif',
     ];
+
+    protected $hidden = ['nik_encrypted', 'nik_hash'];
+
     protected function casts(): array
     {
         return [
-            'nik_encrypted' => 'encrypted',
             'tanggal_pendaftaran' => 'datetime',
             'tanggal_verifikasi' => 'datetime',
-            'tanggal_aktivasi' => 'date'
+            'tanggal_aktivasi' => 'date',
         ];
+    }
+
+    // --- Relations ---
+
+    public function kelurahan(): BelongsTo
+    {
+        return $this->belongsTo(Kelurahan::class);
     }
 
     public function user(): BelongsTo
@@ -51,22 +63,17 @@ class WajibPajak extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function kelurahan(): BelongsTo
-    {
-        return $this->belongsTo(Kelurahan::class);
-    }
-
-    public function pembuat(): BelongsTo
+    public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'dibuat_oleh');
     }
 
-    public function verifikator(): BelongsTo
+    public function verifier(): BelongsTo
     {
         return $this->belongsTo(User::class, 'diverifikasi_oleh');
     }
 
-    public function lampiran(): HasMany
+    public function lampirans(): HasMany
     {
         return $this->hasMany(LampiranWajibPajak::class);
     }
@@ -76,38 +83,45 @@ class WajibPajak extends Model
         return $this->hasMany(RiwayatStatusWajibPajak::class);
     }
 
-    public function objekPajaks(): HasMany
+    // --- Accessors ---
+
+    public function getNikMaskedAttribute(): string
     {
-        return $this->hasMany(ObjekPajak::class);
+        $nik = $this->dekripsiNik($this->nik_encrypted);
+        if (! $nik) {
+            return '—';
+        }
+
+        return substr($nik, 0, 4).'********'.substr($nik, -4);
     }
 
-    public function sptpds(): HasMany
+    public function getNikDecryptedAttribute(): ?string
     {
-        return $this->hasMany(Sptpd::class);
+        return $this->dekripsiNik($this->nik_encrypted);
     }
 
-    public function pendataanObjeks(): HasMany
+    /** Dekripsi NIK tersimpan; null bila kosong atau gagal didekripsi. */
+    private function dekripsiNik(?string $encrypted): ?string
     {
-        return $this->hasMany(PendataanObjek::class);
+        if (! $encrypted) {
+            return null;
+        }
+        try {
+            return Crypt::decryptString($encrypted);
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
-    public function ketetapanPajaks(): HasMany
+    public function getStatusLabelAttribute(): string
     {
-        return $this->hasMany(KetetapanPajak::class);
-    }
-
-    public function stpds(): HasMany
-    {
-        return $this->hasMany(Stpd::class);
-    }
-
-    public function billings(): HasMany
-    {
-        return $this->hasMany(Billing::class);
-    }
-
-    public function pengingatPelaporans(): HasMany
-    {
-        return $this->hasMany(PengingatPelaporan::class);
+        return match ($this->status) {
+            'DRAFT' => 'Draft',
+            'MENUNGGU_VERIFIKASI' => 'Menunggu Verifikasi',
+            'AKTIF' => 'Aktif',
+            'DITOLAK' => 'Ditolak',
+            'NONAKTIF' => 'Nonaktif',
+            default => $this->status,
+        };
     }
 }

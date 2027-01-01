@@ -1,0 +1,18 @@
+@extends('layouts.app')
+@section('title', isset($objekPajak) ? 'Ubah Objek Pajak' : 'Daftarkan Objek Pajak')
+@section('content')
+<section class="card"><p class="muted">PENDAFTARAN OBJEK PAJAK</p><h1>{{ isset($objekPajak) ? 'Ubah Objek Pajak' : 'Daftarkan Objek Pajak' }}</h1>
+<form class="workflow-form" method="POST" action="{{ isset($objekPajak) ? route('objek-pajak.update', $objekPajak) : route('objek-pajak.store') }}">
+    @csrf @if(isset($objekPajak)) @method('PUT') @endif
+    <div class="form-row"><label for="wajib_pajak_id">Wajib Pajak</label><select class="form-control" id="wajib_pajak_id" name="wajib_pajak_id" required>@foreach($wajibPajaks as $wp)<option value="{{ $wp->id }}" @selected((string) old('wajib_pajak_id', $objekPajak->wajib_pajak_id ?? '') === (string) $wp->id)>{{ $wp->npwpd }} — {{ $wp->nama_wp }}</option>@endforeach</select></div>
+    <div class="form-row"><label for="jenis_pajak_id">Jenis Pajak</label><select class="form-control" id="jenis_pajak_id" name="jenis_pajak_id" required>@foreach($jenisPajaks as $jenis)<option value="{{ $jenis->id }}" @selected((string) old('jenis_pajak_id', $objekPajak->jenis_pajak_id ?? '') === (string) $jenis->id)>{{ $jenis->kode_pajak }} — {{ $jenis->nama_pajak }}</option>@endforeach</select></div>
+    <div class="form-row"><label for="kelurahan_id">Kelurahan</label><select class="form-control" id="kelurahan_id" name="kelurahan_id" required>@foreach($kelurahans as $kelurahan)<option value="{{ $kelurahan->id }}" @selected((string) old('kelurahan_id', $objekPajak->kelurahan_id ?? '') === (string) $kelurahan->id)>{{ $kelurahan->nama_kelurahan }} — {{ $kelurahan->kecamatan?->nama_kecamatan }}</option>@endforeach</select></div>
+    <div class="form-row"><label for="nama_objek">Nama Objek</label><input class="form-control" id="nama_objek" name="nama_objek" value="{{ old('nama_objek', $objekPajak->nama_objek ?? '') }}" required></div>
+    <div class="form-row"><label for="alamat_objek">Alamat Objek</label><input class="form-control" id="alamat_objek" name="alamat_objek" value="{{ old('alamat_objek', $objekPajak->alamat_objek ?? '') }}" required></div>
+    <div class="form-row"><label for="no_izin">Nomor Izin</label><input class="form-control" id="no_izin" name="no_izin" value="{{ old('no_izin', $objekPajak->no_izin ?? '') }}"></div>
+    <div class="grid grid-2"><div class="form-row"><label for="latitude">Latitude</label><input class="form-control" id="latitude" name="latitude" type="number" step="any" value="{{ old('latitude', $objekPajak->latitude ?? '') }}"></div><div class="form-row"><label for="longitude">Longitude</label><input class="form-control" id="longitude" name="longitude" type="number" step="any" value="{{ old('longitude', $objekPajak->longitude ?? '') }}"></div></div>
+    <div class="form-row"><label for="atribut_tambahan">Atribut tambahan (JSON)</label><textarea class="form-control" id="atribut_tambahan" name="atribut_tambahan">{{ old('atribut_tambahan', isset($objekPajak) ? json_encode($objekPajak->atribut_tambahan) : '') }}</textarea></div>
+    <div class="grid grid-2"><div class="form-row"><label for="tanggal_mulai">Tanggal Mulai</label><input class="form-control" id="tanggal_mulai" name="tanggal_mulai" type="date" value="{{ old('tanggal_mulai', $objekPajak->tanggal_mulai?->toDateString() ?? '') }}"></div><div class="form-row"><label for="tanggal_berhenti">Tanggal Berhenti</label><input class="form-control" id="tanggal_berhenti" name="tanggal_berhenti" type="date" value="{{ old('tanggal_berhenti', $objekPajak->tanggal_berhenti?->toDateString() ?? '') }}"></div></div>
+    <button class="btn btn-primary" type="submit">Simpan</button>
+</form></section>
+@endsection

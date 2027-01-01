@@ -22,8 +22,9 @@ class RekonsiliasiKas extends Model
         'status',
         'catatan',
         'tanggal_buka',
-        'tanggal_tutup'
+        'tanggal_tutup',
     ];
+
     protected function casts(): array
     {
         return [
@@ -34,7 +35,7 @@ class RekonsiliasiKas extends Model
             'total_nontunai_aktual' => 'decimal:2',
             'total_selisih' => 'decimal:2',
             'tanggal_buka' => 'datetime',
-            'tanggal_tutup' => 'datetime'
+            'tanggal_tutup' => 'datetime',
         ];
     }
 

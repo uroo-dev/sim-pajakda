@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('diverifikasi_oleh')->nullable()->constrained('users')->nullOnDelete();
             $table->string('npwpd', 30)->nullable()->unique();
             $table->string('jenis_wp', 20); // ORANG_PRIBADI / BADAN
-            $table->string('nik_encrypted', 255)->nullable();
+            $table->text('nik_encrypted')->nullable();       // ← FIX: dari string(255) ke text
             $table->char('nik_hash', 64)->nullable()->unique();
             $table->string('nib', 50)->nullable()->unique();
             $table->string('npwp', 30)->nullable()->unique();
@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('no_hp', 20);
             $table->string('email', 150)->nullable();
             $table->string('status', 30)->default('DRAFT');
+            $table->string('didaftarkan_via', 20)->default('PETUGAS');
             $table->timestamp('tanggal_pendaftaran')->nullable();
             $table->timestamp('tanggal_verifikasi')->nullable();
             $table->date('tanggal_aktivasi')->nullable();

@@ -16,15 +16,16 @@ class RiwayatDenda extends Model
         'dasar_perhitungan',
         'persentase_snapshot',
         'nominal_denda',
-        'tanggal_perhitungan'
+        'tanggal_perhitungan',
     ];
+
     protected function casts(): array
     {
         return [
             'dasar_perhitungan' => 'decimal:2',
             'persentase_snapshot' => 'decimal:4',
             'nominal_denda' => 'decimal:2',
-            'tanggal_perhitungan' => 'datetime'
+            'tanggal_perhitungan' => 'datetime',
         ];
     }
 

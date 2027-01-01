@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('status_baru', 30);
             $table->text('alasan')->nullable();
             $table->timestamp('created_at')->useCurrent();
-            $table->index(['objek_pajak_id', 'created_at']);
+            $table->index(['objek_pajak_id', 'created_at'], 'op_status_created_idx');
         });
     }
 

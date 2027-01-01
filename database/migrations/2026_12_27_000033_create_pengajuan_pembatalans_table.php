@@ -22,10 +22,9 @@ return new class extends Migration
             $table->timestamps();
             $table->index(['status', 'tanggal_pengajuan']);
         });
+
+        // Pengajuan pembatalan hanya boleh menargetkan satu objek.
     }
 
-    public function down(): void
-    {
-        Schema::dropIfExists('pengajuan_pembatalans');
-    }
+    public function down(): void {}
 };

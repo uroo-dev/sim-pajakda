@@ -13,7 +13,7 @@ class Role extends Model
     protected $fillable = [
         'kode_role',
         'nama_role',
-        'deskripsi'
+        'deskripsi',
     ];
 
     public function users(): HasMany
@@ -23,6 +23,6 @@ class Role extends Model
 
     public function permissions(): BelongsToMany
     {
-        return $this->belongsToMany(Permission::class, 'role_permissions');
+        return $this->belongsToMany(Permission::class);
     }
 }

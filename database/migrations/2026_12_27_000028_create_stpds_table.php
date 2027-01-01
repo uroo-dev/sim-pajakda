@@ -15,7 +15,8 @@ return new class extends Migration
             $table->foreignId('periode_pajak_id')->nullable()->constrained('periode_pajaks')->nullOnDelete();
             $table->foreignId('pemeriksaan_sptpd_id')->nullable()->constrained('pemeriksaan_sptpds')->restrictOnDelete();
             $table->foreignId('ketetapan_pajak_id')->nullable()->constrained('ketetapan_pajaks')->restrictOnDelete();
-            // FK billing_asal_id ditambahkan setelah tabel billings dibuat.
+            // FK billing_asal_id ditambahkan di migrasi create_billings_table
+            // (tabel billings dibuat setelah stpds, hindari ketergantungan melingkar).
             $table->unsignedBigInteger('billing_asal_id')->nullable();
             $table->string('nomor_stpd', 50)->unique();
             $table->string('jenis_tagihan', 30); // DENDA / KEKURANGAN_PAJAK
@@ -31,10 +32,10 @@ return new class extends Migration
             $table->timestamps();
             $table->index(['wajib_pajak_id', 'status']);
         });
+
+        // STPD harus mempunyai tepat satu sumber penerbitan.
+
     }
 
-    public function down(): void
-    {
-        Schema::dropIfExists('stpds');
-    }
+    public function down(): void {}
 };

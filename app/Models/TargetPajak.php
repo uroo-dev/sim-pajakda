@@ -13,12 +13,13 @@ class TargetPajak extends Model
         'jenis_pajak_id',
         'kode_periode',
         'target',
-        'dibuat_oleh'
+        'dibuat_oleh',
     ];
+
     protected function casts(): array
     {
         return [
-            'target' => 'decimal:2'
+            'target' => 'decimal:2',
         ];
     }
 

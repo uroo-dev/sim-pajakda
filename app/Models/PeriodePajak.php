@@ -16,14 +16,15 @@ class PeriodePajak extends Model
         'tanggal_mulai',
         'tanggal_akhir',
         'tanggal_jatuh_tempo',
-        'status'
+        'status',
     ];
+
     protected function casts(): array
     {
         return [
             'tanggal_mulai' => 'date',
             'tanggal_akhir' => 'date',
-            'tanggal_jatuh_tempo' => 'date'
+            'tanggal_jatuh_tempo' => 'date',
         ];
     }
 

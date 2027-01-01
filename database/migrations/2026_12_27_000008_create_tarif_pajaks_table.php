@@ -21,10 +21,8 @@ return new class extends Migration
             $table->timestamps();
             $table->index(['jenis_pajak_id', 'tanggal_mulai']);
         });
+
     }
 
-    public function down(): void
-    {
-        Schema::dropIfExists('tarif_pajaks');
-    }
+    public function down(): void {}
 };

@@ -17,13 +17,14 @@ class AturanJatuhTempo extends Model
         'pergeseran_bulan',
         'tanggal_mulai',
         'tanggal_akhir',
-        'dibuat_oleh'
+        'dibuat_oleh',
     ];
+
     protected function casts(): array
     {
         return [
             'tanggal_mulai' => 'date',
-            'tanggal_akhir' => 'date'
+            'tanggal_akhir' => 'date',
         ];
     }
 

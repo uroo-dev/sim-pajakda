@@ -28,9 +28,11 @@ class Sptpd extends Model
         'perhitungan_snapshot',
         'tanggal_jatuh_tempo',
         'dilaporkan_oleh',
+        'dilaporkan_via',
         'tanggal_lapor',
-        'status'
+        'status',
     ];
+
     protected function casts(): array
     {
         return [
@@ -40,7 +42,7 @@ class Sptpd extends Model
             'pajak_terutang' => 'decimal:2',
             'perhitungan_snapshot' => 'array',
             'tanggal_jatuh_tempo' => 'date',
-            'tanggal_lapor' => 'datetime'
+            'tanggal_lapor' => 'datetime',
         ];
     }
 

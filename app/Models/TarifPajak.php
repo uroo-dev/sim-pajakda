@@ -17,14 +17,15 @@ class TarifPajak extends Model
         'tanggal_mulai',
         'tanggal_akhir',
         'keterangan',
-        'dibuat_oleh'
+        'dibuat_oleh',
     ];
+
     protected function casts(): array
     {
         return [
             'tarif' => 'decimal:4',
             'tanggal_mulai' => 'date',
-            'tanggal_akhir' => 'date'
+            'tanggal_akhir' => 'date',
         ];
     }
 

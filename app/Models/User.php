@@ -2,19 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
+
     protected $table = 'users';
 
     protected $fillable = [
@@ -23,15 +24,17 @@ class User extends Authenticatable
         'email',
         'password',
         'no_hp',
+        'jabatan',
         'status',
-        'last_login_at'
+        'last_login_at',
     ];
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
-            'password' => 'hashed'
+            'password' => 'hashed',
         ];
     }
 
@@ -40,6 +43,16 @@ class User extends Authenticatable
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
+    }
+
+    public function hasRole(string ...$kodes): bool
+    {
+        return $this->role !== null && in_array($this->role->kode_role, $kodes, true);
+    }
+
+    public function hasPermission(string $kode): bool
+    {
+        return $this->permissions()->where('kode_permission', $kode)->exists();
     }
 
     public function permissions(): BelongsToMany

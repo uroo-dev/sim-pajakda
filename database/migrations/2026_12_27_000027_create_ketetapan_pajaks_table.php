@@ -28,16 +28,24 @@ return new class extends Migration
             $table->date('tanggal_jatuh_tempo');
             $table->foreignId('ketetapan_sebelumnya_id')->nullable()->constrained('ketetapan_pajaks')->restrictOnDelete();
             $table->foreignId('ditetapkan_oleh')->constrained('users')->restrictOnDelete();
+            $table->string('nama_penandatangan', 150)->nullable();
+            $table->string('jabatan_penandatangan', 100)->nullable();
             $table->string('status', 30)->default('DITETAPKAN');
+            $table->timestamp('dikunci_pada')->nullable();
             $table->string('path_dokumen', 500)->nullable();
+            $table->text('catatan')->nullable();
             $table->timestamps();
             $table->index(['wajib_pajak_id', 'status']);
             $table->index(['objek_pajak_id', 'jenis_pajak_id']);
         });
+
+        // Ketetapan normal punya tepat satu sumber; ketetapan pembetulan tidak
+        // punya sumber sendiri dan wajib merujuk ketetapan sebelumnya.
+
+        // Ketetapan harus berasal dari pendataan OFFICIAL atau pemeriksaan SPTPD SELF,
+        // atau merupakan ketetapan pembetulan yang merujuk ketetapan sebelumnya.
+
     }
 
-    public function down(): void
-    {
-        Schema::dropIfExists('ketetapan_pajaks');
-    }
+    public function down(): void {}
 };

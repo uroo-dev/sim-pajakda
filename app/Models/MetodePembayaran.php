@@ -12,12 +12,13 @@ class MetodePembayaran extends Model
     protected $fillable = [
         'kode_metode',
         'nama_metode',
-        'status'
+        'status',
     ];
+
     protected function casts(): array
     {
         return [
-            'status' => 'boolean'
+            'status' => 'boolean',
         ];
     }
 

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class ObjekPajak extends Model
 {
     use SoftDeletes;
+
     protected $table = 'objek_pajaks';
 
     protected $fillable = [
@@ -21,6 +22,7 @@ class ObjekPajak extends Model
         'nopd',
         'nama_objek',
         'alamat_objek',
+        'no_izin',
         'latitude',
         'longitude',
         'atribut_tambahan',
@@ -30,8 +32,9 @@ class ObjekPajak extends Model
         'tanggal_pendaftaran',
         'tanggal_verifikasi',
         'alasan_penolakan',
-        'alasan_nonaktif'
+        'alasan_nonaktif',
     ];
+
     protected function casts(): array
     {
         return [
@@ -41,7 +44,7 @@ class ObjekPajak extends Model
             'tanggal_mulai' => 'date',
             'tanggal_berhenti' => 'date',
             'tanggal_pendaftaran' => 'datetime',
-            'tanggal_verifikasi' => 'datetime'
+            'tanggal_verifikasi' => 'datetime',
         ];
     }
 

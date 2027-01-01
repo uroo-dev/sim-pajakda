@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('audit_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('nama_user', 150)->nullable(); // snapshot nama pelaku
             $table->string('aktivitas', 100);
             $table->string('nama_tabel', 100)->nullable();
             $table->unsignedBigInteger('record_id')->nullable();
@@ -19,7 +20,7 @@ return new class extends Migration
             $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();
             $table->timestamp('created_at')->useCurrent();
-            $table->index(['nama_tabel', 'record_id']);
+            $table->index(['nama_tabel', 'record_id'], 'audit_table_record_idx');
             $table->index(['user_id', 'created_at']);
             $table->index('aktivitas');
         });

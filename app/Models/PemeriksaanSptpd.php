@@ -18,14 +18,15 @@ class PemeriksaanSptpd extends Model
         'pajak_seharusnya',
         'selisih',
         'catatan',
-        'tanggal_pemeriksaan'
+        'tanggal_pemeriksaan',
     ];
+
     protected function casts(): array
     {
         return [
             'pajak_seharusnya' => 'decimal:2',
             'selisih' => 'decimal:2',
-            'tanggal_pemeriksaan' => 'datetime'
+            'tanggal_pemeriksaan' => 'datetime',
         ];
     }
 

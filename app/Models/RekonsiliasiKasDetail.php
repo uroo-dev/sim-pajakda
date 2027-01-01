@@ -15,14 +15,15 @@ class RekonsiliasiKasDetail extends Model
         'metode_pembayaran_id',
         'jumlah_sistem',
         'jumlah_aktual',
-        'selisih'
+        'selisih',
     ];
+
     protected function casts(): array
     {
         return [
             'jumlah_sistem' => 'decimal:2',
             'jumlah_aktual' => 'decimal:2',
-            'selisih' => 'decimal:2'
+            'selisih' => 'decimal:2',
         ];
     }
 

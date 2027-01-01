@@ -3,42 +3,81 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Simpajakda</title>
+    <title>Login — SIM PAJAKDA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0
+        }
+
+        .card {
+            background: #fff;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+            width: 340px
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0 0 20px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: #444
+        }
+
+        input {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-bottom: 14px
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1e88e5;
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer
+        }
+
+        .err {
+            color: #d32f2f;
+            font-size: 12px;
+            margin: -8px 0 12px
+        }
+    </style>
 </head>
 
 <body>
-    <main>
-        <h1>Masuk ke Simpajakda</h1>
-
-        @if (session('status'))
-            <p role="status">{{ session('status') }}</p>
-        @endif
-
+    <div class="card">
+        <h1>Login SIM PAJAKDA</h1>
         @if ($errors->any())
-            <ul role="alert">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+            <div class="err">{{ $errors->first() }}</div>
         @endif
-
-        <form method="POST" action="{{ route('login.store') }}">
+        <form method="POST" action="{{ url('/login') }}">
             @csrf
-
-            <div>
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="username">
-            </div>
-
-            <div>
-                <label for="password">Kata Sandi</label>
-                <input id="password" name="password" type="password" required autocomplete="current-password">
-            </div>
-
+            <label>Email</label>
+            <input type="email" name="email" value="{{ old('email') }}" required autofocus>
+            <label>Password</label>
+            <input type="password" name="password" required>
             <button type="submit">Masuk</button>
         </form>
-    </main>
+    </div>
 </body>
 
 </html>

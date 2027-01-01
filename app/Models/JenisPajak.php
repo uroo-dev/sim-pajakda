@@ -17,12 +17,13 @@ class JenisPajak extends Model
         'dasar_pengenaan',
         'periode',
         'status',
-        'created_by'
+        'created_by',
     ];
+
     protected function casts(): array
     {
         return [
-            'status' => 'boolean'
+            'status' => 'boolean',
         ];
     }
 
@@ -61,9 +62,9 @@ class JenisPajak extends Model
         return $this->hasMany(ObjekPajak::class);
     }
 
-    public function opAttributes(): HasMany
+    public function atributObjekPajaks(): HasMany
     {
-        return $this->hasMany(OpAttribute::class);
+        return $this->hasMany(AtributObjekPajak::class);
     }
 
     public function pembuat(): BelongsTo
